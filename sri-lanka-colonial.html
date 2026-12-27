@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sri Lanka under colonial rule · 1500–1948</title>
+  <style>
+:root {
+  color-scheme: light;
+  --foreground: #202f2c;
+  --muted-foreground: #586860;
+  --background: #fffdf6;
+  --blue: #137383;
+  --font-size-base: 16px;
+  --viz-series-1: #397caf;
+  --viz-series-2: #dc8938;
+  --viz-series-3: #76a27e;
+  --viz-series-4: #b54c7d;
+  --viz-series-5: #8466ae;
+  --line: #cbd3c5;
+  --accent: #245c4d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f3e9; color: var(--foreground); font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: clamp(15px, 4.4vw, 54px); }
+h1 { margin: 0; font: normal clamp(35px, 4.8vw, 60px)/1.06 Georgia, serif; letter-spacing: -0.045em; }
+button, input { font: inherit; }
+button, input[type=range], summary, .cursor-interaction { cursor: pointer; }
+button:disabled { cursor: default; opacity: .42; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid #874624; outline-offset: 3px; }
+.text-small { font-size: .83rem; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+#ceylon-time-atlas{
+  --sl-local:var(--viz-series-3);--sl-portugal:var(--viz-series-5);--sl-dutch:var(--viz-series-2);--sl-britain:var(--viz-series-1);--sl-france:var(--viz-series-4);
+  color:var(--foreground);width:100%;min-width:0
+}
+#ceylon-time-atlas .sl-header{display:grid;gap:calc(var(--font-size-base)*.35);margin-bottom:calc(var(--font-size-base)*.6)}
+#ceylon-time-atlas .sl-legend,#ceylon-time-atlas .sl-legend>span{display:flex;align-items:center;flex-wrap:wrap}
+#ceylon-time-atlas .sl-legend{column-gap:calc(var(--font-size-base)*1.15);row-gap:.2em}
+#ceylon-time-atlas .sl-legend>span{gap:.4em}
+#ceylon-time-atlas [hidden]{display:none!important}
+#ceylon-time-atlas .sl-chip{height:.78em;width:.78em;display:inline-block;border-radius:2px;background:var(--sl-ink)}
+#ceylon-time-atlas .sl-hatch{background:repeating-linear-gradient(125deg,transparent 0 2px,var(--muted-foreground) 2px 3px)}
+#ceylon-time-atlas .sl-local{--sl-ink:var(--sl-local)}
+#ceylon-time-atlas .sl-portugal{--sl-ink:var(--sl-portugal)}
+#ceylon-time-atlas .sl-dutch{--sl-ink:var(--sl-dutch)}
+#ceylon-time-atlas .sl-britain{--sl-ink:var(--sl-britain)}
+#ceylon-time-atlas .sl-france{--sl-ink:var(--sl-france)}
+#ceylon-time-atlas .sl-mapwrap{width:100%;position:relative}
+#sl-map{display:block;width:100%;overflow:hidden;height:390px}
+#sl-map text{fill:var(--foreground)}
+#sl-map #sl-sea{fill:color-mix(in srgb,var(--blue) 6%,var(--background))}
+#sl-map #sl-india{fill:color-mix(in srgb,var(--muted-foreground) 17%,var(--background));stroke:var(--muted-foreground);stroke-width:.7;vector-effect:non-scaling-stroke}
+#sl-map #sl-shore{fill:none;stroke:color-mix(in srgb,var(--foreground) 70%,var(--background));stroke-width:.9;vector-effect:non-scaling-stroke;pointer-events:none}
+#sl-map .sl-area,#sl-map #sl-mainland{fill:color-mix(in srgb,var(--sl-ink) 68%,var(--background))}
+#sl-map .sl-area{stroke:color-mix(in srgb,var(--foreground) 47%,transparent);stroke-width:.75;stroke-dasharray:2 2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#sl-map #sl-graticule{pointer-events:none}
+#sl-map .sl-grid{stroke:var(--foreground);stroke-opacity:.105;stroke-width:.65}
+#sl-map .sl-edge-label{fill:var(--muted-foreground);font-variant-numeric:tabular-nums}
+#sl-map .sl-water-name{fill:var(--muted-foreground);font-family:Georgia,serif;font-style:italic;letter-spacing:.08em}
+#sl-map .sl-state-name{fill:var(--foreground);font-family:Georgia,serif;font-style:italic}
+#sl-map .sl-geoname{fill:var(--muted-foreground);letter-spacing:.11em}
+#sl-map .sl-scale{stroke:var(--muted-foreground);stroke-width:1.4;fill:none}
+#sl-map .sl-town-link{color:var(--foreground);text-decoration:none}
+#sl-map .sl-town-label,#sl-map .sl-town-owner,#sl-map .sl-state-name{paint-order:stroke;stroke:color-mix(in srgb,var(--background) 77%,transparent);stroke-width:2.8px;stroke-linejoin:round}
+#sl-map .sl-town-label{font-weight:500}
+#sl-map .sl-town-owner{font-style:italic;font-family:Georgia,serif}
+#sl-map .sl-marker{fill:var(--sl-ink);stroke:var(--foreground);stroke-width:1}
+#sl-map .sl-town-link:focus-visible .sl-marker,#sl-map .sl-town-link:hover .sl-marker,#sl-map .sl-town-link[aria-current="true"] .sl-marker{stroke-width:2.6}
+#ceylon-time-atlas .sl-controls{margin-top:calc(var(--font-size-base)*.5)}
+#ceylon-time-atlas .sl-bar{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+#ceylon-time-atlas .sl-date,#ceylon-time-atlas .sl-event-nav{display:flex;align-items:center;gap:.5em}
+#ceylon-time-atlas .sl-date output{font:inherit;font-weight:500}
+#ceylon-time-atlas .sl-ticks{position:relative;height:1.55em;margin-inline:.5em;color:var(--muted-foreground)}
+#ceylon-time-atlas .sl-ticks span{position:absolute;transform:translateX(-50%)}
+#ceylon-time-atlas .sl-ticks span:first-child{left:0;transform:none}
+#ceylon-time-atlas .sl-ticks span:nth-child(2){left:22.32%}
+#ceylon-time-atlas .sl-ticks span:nth-child(3){left:44.64%}
+#ceylon-time-atlas .sl-ticks span:nth-child(4){left:66.96%}
+#ceylon-time-atlas .sl-ticks span:nth-child(5){left:89.29%}
+#ceylon-time-atlas .sl-ticks span:last-child{right:0;transform:none}
+#ceylon-time-atlas .sl-sources{margin-top:calc(var(--font-size-base)*.6);color:var(--muted-foreground)}
+#ceylon-time-atlas .sl-sources summary{width:fit-content}
+#ceylon-time-atlas .sl-sources p{margin-top:.4em}
+#ceylon-time-atlas .sl-sources ul{padding-left:1.3em}
+#ceylon-time-atlas .sl-sources a{color:var(--foreground);text-decoration:underline}
+@media(max-width:480px){
+  #ceylon-time-atlas .sl-1900{display:none}
+  #ceylon-time-atlas .sl-legend{column-gap:.8em}
+}
+
+#ceylon-time-atlas { display: grid; grid-template-columns: minmax(0, 1fr); }
+#ceylon-time-atlas .sl-header { margin: 0; gap: 0; grid-column: 1/-1; }
+.period-link { display: inline-flex; gap: .45em; align-items: center; text-underline-offset: .2em; text-decoration: none; font-size: .875rem; font-weight: 600; padding: .2em 0; margin-bottom: 1.15rem; }
+.period-link:hover, .period-link:focus-visible { text-decoration: underline; }
+.sl-intro { margin: .7rem 0 1.2rem; max-width: 64ch; line-height: 1.48; }
+#ceylon-time-atlas .sl-legend { margin: 0 0 1rem; gap: .4rem 1rem; font-size: .88rem; }
+#ceylon-time-atlas .sl-chip { box-shadow: inset 0 0 0 .75px #0004; }
+#ceylon-time-atlas .sl-mapwrap { border: 1px solid var(--line); border-radius: .65rem; overflow: hidden; background: #eef4ea; align-self: start; }
+#sl-map .sl-edge-label { font-size: 11px; }
+#sl-map .sl-town-owner, #sl-map .sl-geoname { font-size: 12px; }
+#sl-map .sl-town-label { font-size: 13px; font-weight: 650; }
+#ceylon-time-atlas .sl-controls { padding: 1rem 1.15rem; margin: .75rem 0 0; border: 1px solid var(--line); border-radius: .65rem; background: var(--background); align-self: start; min-width: 0; }
+#ceylon-time-atlas .sl-bar { flex-wrap: wrap; }
+#ceylon-time-atlas .sl-date { flex-direction: column; gap: 0; align-items: flex-start; }
+#ceylon-time-atlas .sl-date .text-small { color: var(--muted-foreground); }
+#ceylon-time-atlas .sl-date output { font: 2.3rem/1.1 Georgia, serif; color: #284d3f; letter-spacing: -.03em; }
+.btn { min-height: 38px; padding: .35rem .64rem; border: 1px solid #b7c7ba; background: #f3f5eb; border-radius: 5px; color: var(--foreground); font-size: .82rem; font-weight: 600; }
+.btn:hover:enabled { background: #e0e9de; }
+#sl-year { display: block; margin: .75rem 0 .15rem; height: 26px; width: 100%; accent-color: var(--accent); }
+#ceylon-time-atlas .sl-ticks { margin-inline: 0; font-size: .72rem; }
+#sl-note { margin: .6rem 0 0; padding-top: .8rem; border-top: 1px solid var(--line); min-height: 3.7em; }
+#ceylon-time-atlas .sl-sources { margin-top: 1rem; padding: .8rem 0; border-top: 1px solid var(--line); grid-column: 1/-1; line-height: 1.55; }
+#ceylon-time-atlas .sl-sources summary { font-weight: 600; color: var(--foreground); }
+#ceylon-time-atlas .sl-sources li { margin: .3rem 0; }
+@media (min-width: 850px) {
+  #ceylon-time-atlas { grid-template-columns: minmax(0, 1.85fr) minmax(282px, 1fr); column-gap: 16px; }
+  #ceylon-time-atlas .sl-controls { margin-top: 0; padding: 1.3rem; }
+  #ceylon-time-atlas .sl-bar { align-items: flex-end; }
+  #sl-note { line-height: 1.58; }
+}
+#ceylon-time-atlas .sl-place-history{margin-top:1rem;padding:1rem;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+#ceylon-time-atlas .sl-place-heading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+#ceylon-time-atlas .sl-place-heading h2{font-size:1.15rem;margin:0}
+#ceylon-time-atlas .sl-place-history h3{font-size:.95rem;margin:1rem 0 .45rem}
+#ceylon-time-atlas #sl-place-periods{margin:.4rem 0;padding-left:1.25rem}
+#ceylon-time-atlas #sl-place-periods li{padding:.28rem 0;line-height:1.45}
+#ceylon-time-atlas .sl-place-caveat{font-size:.82rem;opacity:.78;margin:.8rem 0 0}
+@media (max-width: 380px) {
+  main { padding: 12px; }
+  #ceylon-time-atlas .sl-controls { padding: .75rem; }
+}
+</style>
+</head>
+<body>
+<main>
+<div id="ceylon-time-atlas">
+  <header class="sl-header">
+    <nav aria-label="Related map"><a class="period-link" href="sri-lanka-precolonial.html"><span aria-hidden="true">←</span> Pre-colonial map</a></nav>
+    <h1>Sri Lanka under colonial rule</h1>
+    <p class="sl-intro">Move the timeline to see who controlled the island and its ports. Select a settlement to follow it through time.</p>
+    <div class="sl-legend text-small" aria-label="Political control">
+      <span><i class="sl-chip sl-local"></i><span id="sl-local-name">Local rulers</span></span>
+      <span><i class="sl-chip sl-portugal"></i>Portuguese</span>
+      <span><i class="sl-chip sl-dutch"></i>Dutch</span>
+      <span><i class="sl-chip sl-britain"></i>British</span>
+      <span id="sl-tribute-key" hidden><i class="sl-chip sl-hatch"></i>Tributary chiefs</span>
+      <span id="sl-fr-key" hidden><i class="sl-chip sl-france"></i>French</span>
+    </div>
+  </header>
+  <div class="sl-mapwrap">
+    <svg id="sl-map" role="group" aria-labelledby="sl-title sl-description" xmlns="http://www.w3.org/2000/svg">
+      <title id="sl-title">Political control of Sri Lanka in 1656</title>
+      <desc id="sl-description">Approximate territories and selected ports. Select a settlement to see who held it.</desc>
+      <defs>
+        <clipPath id="sl-land-clip"><path id="sl-clip-shape"/></clipPath>
+        <pattern id="sl-vanni-lines" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(35)">
+          <path d="M0 0V6" fill="none" stroke="var(--foreground)" stroke-opacity=".32" stroke-width="1.2"/>
+        </pattern>
+      </defs>
+      <rect id="sl-sea" width="100%" height="100%"/>
+      <g id="sl-geo">
+        <path id="sl-india"/>
+        <path id="sl-mainland"/>
+        <g clip-path="url(#sl-land-clip)" id="sl-zones"></g>
+        <path id="sl-shore"/>
+      </g>
+      <g id="sl-graticule" aria-hidden="true"></g>
+      <g id="sl-features" aria-hidden="true"></g>
+      <g id="sl-towns"></g>
+    </svg>
+  </div>
+  <div class="sl-controls">
+    <div class="sl-bar">
+      <label for="sl-year" class="sl-date"><span class="text-small">Year</span> <output for="sl-year" id="sl-value" class="tabular-nums">1656</output></label>
+      <div class="sl-event-nav">
+        <button type="button" id="sl-prev" class="btn btn-ghost" data-tooltip="Previous milestone" aria-label="Previous historical milestone"><span aria-hidden="true">←</span> Previous</button>
+        <button type="button" id="sl-next" class="btn btn-ghost" data-tooltip="Next milestone" aria-label="Next historical milestone">Next <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <input id="sl-year" class="form-range" type="range" min="1500" max="1948" value="1656" step="1" aria-describedby="sl-note">
+    <div class="sl-ticks text-small tabular-nums" aria-hidden="true"><span>1500</span><span>1600</span><span>1700</span><span>1800</span><span class="sl-1900">1900</span><span>1948</span></div>
+    <div id="sl-note" aria-live="polite" aria-atomic="true"></div>
+    <section id="sl-place-history" class="sl-place-history" hidden aria-live="polite" aria-atomic="true">
+      <div class="sl-place-heading"><h2 id="sl-place-title"></h2><button type="button" id="sl-place-close" class="btn btn-ghost">Back to milestones</button></div>
+      <p id="sl-place-intro"></p>
+      <h3>Rulers and controlling powers</h3>
+      <ol id="sl-place-periods"></ol>
+      <p class="sl-place-caveat">This chronology follows the map’s simplified control milestones. It identifies ruling powers and authorities, not a complete list of individual monarchs or local office-holders.</p>
+    </section>
+  </div>
+  <details class="sl-sources text-small">
+    <summary class="cursor-interaction">Map notes and sources</summary>
+    <p>Colours show approximate areas of control at selected milestones, not surveyed or legally precise boundaries. Dashed edges are schematic; control could be contested and changed between the dates shown. The slider holds each reconstruction until the next mapped change. Squares mark forts or garrisons. Hatching in the Vanni marks local chiefs who paid tribute to the power in Jaffna. Brief occupations and shifting military fronts are simplified. Select a settlement to follow it through time, then select it again to return to the historical milestones.</p>
+    <ul>
+      <li>For territorial outlines, see K. M. de Silva’s maps in <a href="https://tile.loc.gov/storage-services/master/frd/frdcstdy/sr/srilankacountrys00ross/srilankacountrys00ross.pdf#page=56" target="_blank" rel="noopener">Sri Lanka: A Country Study, figure 2</a>.</li>
+      <li>For the Portuguese period, see the Encyclopaedia of Portuguese Expansion entries on <a href="https://eve.fcsh.unl.pt/en/places/ceylon" target="_blank" rel="noopener">Ceylon</a> and <a href="https://eve.fcsh.unl.pt/en/places/city-colombo" target="_blank" rel="noopener">Colombo</a>.</li>
+      <li>For changes at the coastal forts, see <a href="https://stichtingnederlandsrilanka.nl/wp-content/uploads/2022/07/1-to-11.pdf" target="_blank" rel="noopener">Dutch Forts in Sri Lanka</a> and the <a href="https://www.atlasofmutualheritage.nl/page/5291/view-of-batticaloa-ceylon" target="_blank" rel="noopener">Atlas of Mutual Heritage</a>.</li>
+      <li>For British occupation and independence, see <a href="https://books.lakdiva.org.lk/codrington/chap10.html" target="_blank" rel="noopener">H. W. Codrington’s history</a> and the Sri Lanka National Archives exhibits on <a href="https://archives.gov.lk/English/online-exhibits/path-to-freedom/1-1815-convention" target="_blank" rel="noopener">the Kandyan Convention</a> and <a href="https://www.archives.gov.lk/English/online-exhibits/path-to-freedom/dominion-" target="_blank" rel="noopener">independence</a>.</li>
+      <li>For the Vanni, see Alicia Schrikker’s <a href="https://citeseerx.ist.psu.edu/document?doi=0be8f0e287b22318f0fe6689004d41832e46e6a4&amp;repid=rep1&amp;type=pdf#page=101" target="_blank" rel="noopener">history of Dutch and British administration</a>.</li>
+      <li>Modern coastlines are from <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/" target="_blank" rel="noopener">Natural Earth, 1:10m</a>.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(() => {
+  const atlas = document.getElementById('ceylon-time-atlas');
+  const el = id => atlas.querySelector('#sl-' + id);
+  const geo = {"land":"M-3.6,205.7L-9.4,205.7L-15.9,209.2L-21,207.1L-28.5,207.4L-30.6,204.4L-36.5,205.1L-54.6,198.9L-65.3,188.2L-71.8,174.8L-76.8,157.2L-78.6,154L-77.2,153.3L-78,147.7L-88.7,120.3L-90.1,104.4L-88.8,99.7L-93.6,82.6L-93,80.1L-90.2,88.5L-88.8,84L-92.4,79.7L-92.2,73L-97.1,40.1L-95.7,40.1L-94.8,34.4L-105.3,-9.9L-105.3,-22.1L-102.1,-25.3L-97.1,-35.4L-100.6,-28.4L-97.1,-26.3L-100.4,-20.8L-102.2,-11.2L-99.8,-5.6L-101.8,-1.3L-98.6,1L-94,1.3L-91.6,-0.3L-95.7,-7.4L-92.3,-13.8L-94.3,-24.2L-92.3,-28.1L-87.6,-54.4L-83.7,-57.8L-80.8,-64.9L-79.9,-74.8L-82.4,-81.1L-83.4,-94.9L-70.2,-103.7L-64,-122.3L-63.2,-131.5L-68.4,-134.8L-69.7,-140.8L-60.9,-144.7L-55.3,-149L-58.9,-153.9L-69.7,-161.5L-51.7,-155.2L-47.8,-152.2L-48.4,-148.4L-46.3,-147L-32.3,-151.8L-13.5,-146.3L-29.4,-154.7L-32.1,-153.6L-38.1,-154.8L-49.4,-163.5L-57.6,-166.9L-55,-161.8L-56.4,-160.3L-65.6,-166.5L-61.4,-162.3L-66.3,-163.7L-80.3,-171.3L-84,-179L-76.2,-184.5L-62.8,-184.1L-62,-179.9L-52.8,-177.5L-41.1,-164.9L-30.8,-159.6L-43,-169.3L-50.2,-177.6L-59.6,-181L-61.3,-183.6L-52.3,-185.2L-48.9,-183.8L-47.1,-179.2L-34,-163.6L-0.6,-137.6L4.9,-131L-0.6,-132.6L-0.8,-131.3L6.4,-125.3L5.4,-128.7L7.4,-128.5L13.2,-115.8L9,-116.9L8.4,-115.5L12.3,-113.9L12.5,-111.6L14.6,-113L16.6,-107.4L20.8,-102.9L19.4,-101.2L18.1,-103.2L12.5,-105.3L18.5,-97.6L16.5,-95.4L19.8,-94.3L22.9,-99.1L29.7,-89.2L34.3,-86.1L36.4,-80.9L40,-78.5L42.7,-70.6L43.2,-72L44.8,-71.4L48.2,-65.8L45.4,-61.6L47.5,-62.4L50,-55.2L47.5,-54.8L48,-56.4L46.2,-57.9L46.1,-51.2L40.9,-54.1L38.4,-50.6L42,-52.6L46.3,-47.7L53.1,-47.2L54.7,-48.2L53.6,-50.5L57.3,-52L59.6,-51.3L63.8,-39.5L63.9,-36.8L60.2,-40.9L60.7,-36.6L64.9,-34.2L69.8,-12.9L68,-10.4L65.4,-19.4L64.6,-13.8L68.6,-9.4L71.4,-11.7L77,0.1L78.4,-1.4L79,1.4L81.1,0.1L81.1,4.2L84.5,8.4L82.6,11.2L83.8,14.6L85.8,17L88.6,16.6L96.1,27.2L96.3,29.1L94.1,29.8L87.6,24.2L84.5,27.7L90.9,28L96.2,35.2L96.2,38.1L96.4,35.9L100.5,38.9L102.3,43.6L102.3,48L100.8,50L103,53.3L102,54.4L104.3,53.9L105.8,59.5L107,52.8L108.5,53.9L113.1,67.9L112.6,91.6L114,98.8L108.2,124.5L103,134.7L102.6,140.1L90,158.2L79.8,164.2L61.2,178.9L45.4,185.1L43.8,183.2L42.6,186.4L36.3,189.4L15.3,194.4L11.2,197.5L5.9,198ZM-105.2,-110.2L-103.6,-111.6L-90.8,-108.9L-83.3,-103.2L-89.6,-105.3L-84,-98.4L-86.4,-98.7L-95,-106.1L-103.6,-108.8ZM-90.9,-172L-88.9,-177.7L-85.6,-177.8L-85.5,-170.8L-82.4,-169.9L-81.6,-167.5L-77.2,-164.3L-82.3,-164.9L-85.4,-163.6ZM97.5,26.2L105.6,40.5L107.3,49.4L105.8,52.6L103.7,50.8L103.7,41.1L98.9,34.3ZM-103.5,-150.3L-108.4,-150.9L-109.1,-157.3L-107.4,-155.3L-103.1,-154.2L-101.9,-151.8Z","india":"M-48.7,-491.8L-52.1,-475.4L-59.4,-454.9L-65.4,-443.3L-74.5,-432.4L-80.6,-428.6L-74.5,-431L-88,-410L-93.9,-389.2L-99.8,-363L-96.4,-347.6L-95.7,-350.5L-94.1,-350.2L-92.8,-344.1L-100,-342.3L-107.4,-334.4L-99.8,-339L-99.1,-340.7L-91.7,-339.1L-89.5,-320.5L-90.3,-284.9L-88.6,-241L-89.9,-231.2L-95.5,-229.8L-99.3,-233.9L-111.7,-235.9L-113.6,-234L-99.1,-231.2L-97.8,-229.1L-119.3,-232.9L-119.8,-234.3L-114.6,-235.9L-116.3,-237.5L-122.1,-236.8L-121.8,-235.3L-129,-233.8L-135.2,-235.5L-144.5,-229.7L-151.4,-219.5L-149.6,-208L-147.1,-206.2L-155,-199.5L-160.8,-191.4L-165.6,-182.4L-176.9,-168.7L-181.9,-158.1L-183.5,-147L-179,-140.1L-171,-133L-163.4,-130.6L-149.8,-130.4L-143,-133.8L-140.9,-133.1L-141.6,-129.3L-139.6,-125.5L-129.6,-117.2L-132.6,-117.2L-145.7,-126.4L-158.5,-128.9L-166.3,-126.8L-176.1,-129.3L-182.1,-126.8L-190.6,-125.8L-202.2,-120L-207.4,-119.7L-211.5,-115.8L-226.4,-113.8L-233.8,-111.2L-251,-97.7L-256.7,-88.7L-258.8,-76.1L-254,-79.7L-253.5,-77.3L-258.1,-74.2L-260.7,-66.5L-263.5,-66.5L-260.8,-59.9L-262.2,-49.3L-267,-43.6L-269.4,-36.8L-275,-34.9L-294.4,-23.1L-298.2,-18.4L-315.5,-14L-318.9,-11.6L-318.5,-8.4L-323.9,-7.7L-343.4,-12.9L-378.7,-40.9L-410.5,-82.8L-420.6,-92.3L-419.1,-93.5L-417.7,-91.4L-412.9,-93.5L-416.8,-93L-417.6,-95.3L-414.7,-98.4L-409.2,-97.7L-411.6,-99.8L-408.2,-101.8L-410.6,-101.9L-412.9,-99.8L-416.7,-101.2L-419.1,-96.3L-418.5,-100.5L-421.1,-98.4L-421.2,-94.9L-422.2,-95.7L-429,-112.8L-428.8,-115.1L-427.3,-113L-426.7,-118.5L-428.8,-116.4L-432.2,-125.9L-433.5,-126.1L-430.7,-115.8L-438.7,-134L-443.8,-151.1L-447.3,-183.1L-451.4,-197.7L-449.9,-198.7L-445.9,-193.3L-449.3,-193.3L-447.3,-189.4L-446.6,-191.4L-446.9,-186.6L-445,-187.1L-444.1,-190.3L-441.1,-172L-440.4,-183.8L-443,-188.5L-441.7,-189.4L-439.1,-183.8L-438.2,-173.7L-435.6,-169.9L-439.3,-153.9L-429.1,-151.5L-424.7,-155.3L-434.3,-158.8L-433,-161.3L-433.5,-170.3L-435.6,-172.7L-437,-180.7L-435.6,-186.6L-439.1,-193.9L-443.8,-199.2L-445.6,-197.5L-447.2,-200.3L-447.6,-206.2L-453.5,-216.5L-454.2,-214.4L-450.7,-201.2L-456.8,-213.3L-457.2,-219.9L-452.6,-222.5L-451,-226.8L-452.7,-226.3L-455.5,-229.8L-454.8,-222.8L-457.9,-222.2L-459.7,-224.9L-469.8,-254.7L-474.2,-260.1L-482.8,-280.4L-480.8,-283.4L-483.9,-284.8L-485.5,-288.9L-491.7,-314.2L-501.9,-338L-500.8,-340.8L-503.9,-343.1L-508.5,-351.4L-514.1,-353.7L-524.4,-378.4L-537,-392.5L-539.4,-391.7L-544.2,-399.3L-535,-398.1L-536.7,-400.7L-535.7,-403.7L-540.1,-400.9L-544.8,-402.8L-546.9,-407.4L-542,-407.6L-544.6,-410.7L-548.6,-407.6L-547.3,-402.9L-552.8,-408.5L-554.1,-407.1L-556.4,-410.6L-561.9,-427.5L-561,-431.7L-564.5,-428.9L-566.7,-437.6L-575.8,-453.5L-592.5,-492.1L-589.1,-490.7L-580.9,-496.3L-593.2,-494.5L-596.7,-508.7L-321.9,-510.2L-47.1,-508.7Z","places":{"Jaffna":[-74.1,-168.2],"Mannar":[-84.6,-98.8],"Trincomalee":[48.5,-57.8],"Batticaloa":[93.5,29.2],"Colombo":[-90.6,107.4],"Galle":[-53.3,198.8],"Kandy":[-11.3,71.3],"Negombo":[-91.7,79.8],"Kotte":[-85.5,111.9],"Sitawaka":[-53.8,105.1],"Matara":[-20.1,207.1],"Puttalam":[-92.4,-3.6],"Chilaw":[-95.3,42.8],"Kalpitiya":[-98.3,-23.4]},"zones":{"earlySW":"M-155,28.27L-89,31.29L-76,56.51L-61,73.65L-47,93.81L-35,105.9L-31,128.06L-40,142.15L-27,161.28L0,176.37L23,179.39L45,187.43L49,241.72L-160,241.72Z","northernHandover":"M-164,-14.14L-165,-243.15L155,-243.15L155,-35.36L85,-26.26L31,-40.41L-6,-19.19L-41,-18.18Z","easternHandover":"M29,-106.17L225,-110.23L225,69.62L102,68.61L78,49.45L56,14.14L33,-25.25Z","eastTrinco":"M41,-68.73L59,-73.79L60,-49.51L50,-48.5L43,-53.56L42,-61.65Z","eastBatti":"M88,18.17L110,18.17L111,48.44L102,47.44L92,35.33Z","portugueseSW":"M-174,-57.6L-103,-54.57L-80,-37.38L-58,-28.28L-55,-3.03L-40,19.18L-31,48.44L-26,70.63L-39,90.79L-27,115.97L3,130.07L28,133.09L51,146.18L78,146.18L98,139.13L115,153.23L147,228.65L-175,241.72Z","dutchSW":"M-155,30.28L-91,34.32L-88,51.47L-74,65.59L-76,78.69L-59,82.73L-54,98.85L-62,105.9L-51,119L-53,130.07L-41,135.11L-39,153.23L-21,162.28L-12,172.34L6,168.32L24,175.36L41,171.34L57,173.35L70,167.31L76,173.35L98,219.61L-160,249.76Z","dutchSouth":"M-87,165.3L-66,167.31L-58,173.35L-41,166.31L-17,172.34L1,184.42L11,189.45L25,219.61L-97,234.68Z","jaffna":"M-145,-142.65L-158,-210.63L7,-204.53L-7,-148.73L-27,-141.63L-35,-143.66L-48,-146.7L-63,-153.8L-73,-147.72L-109,-142.65Z","mannar":"M-127,-118.33L-115,-120.35L-91,-112.25L-81,-101.11L-86,-97.06L-106,-101.11L-127,-105.16Z","vanni":"M-76,-144.67L-53,-148.73L-24,-143.66L3,-132.51L19,-105.16L6,-87.95L1,-74.8L-20,-78.84L-38,-69.74L-59,-74.8L-76,-79.86L-76,-102.12L-81,-120.35Z","laterKandy":"M-78,-24.24L-71,-46.48L-66,-59.62L-51,-72.77L-32,-68.73L-16,-75.81L4,-68.73L15,-65.69L23,-72.77L29,-65.69L26,-51.53L34,-35.36L49,-20.2L58,-11.11L62,1.01L71,11.11L79,27.26L90,45.42L96,59.54L96,75.67L100,89.78L98,106.91L94,124.03L92,137.12L83,153.23L69,158.26L56,164.3L41,164.3L24,173.35L8,167.31L-6,165.3L-20,155.24L-31,154.23L-36,138.13L-48,133.09L-47,122.02L-56,112.95L-55,104.89L-51,98.85L-57,81.72L-65,78.69L-65,63.57L-74,53.49L-76,35.33L-82,21.2L-76,0Z"}};
+  const map = el('map'), slider = el('year');
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svgNode = (tag, attrs, parent, value) => {
+    const n = document.createElementNS(svgNS, tag);
+    for (const [k,v] of Object.entries(attrs)) n.setAttribute(k,v);
+    if (value !== undefined) n.textContent = value;
+    parent.appendChild(n);
+    return n;
+  };
+  const events = [
+    [1500,'Kotte, Kandy and Jaffna are major kingdoms. Local chiefs also govern parts of the island.'],
+    [1505,'Portuguese ships reach the island around 1505–06. The kingdoms retain their territories.'],
+    [1518,'The king of Kotte permits a Portuguese fort at Colombo to support the cinnamon trade.'],
+    [1524,'The Portuguese dismantle their Colombo fort. Merchants and soldiers remain in the region.'],
+    [1551,'Portugal stations a new garrison at Colombo.'],
+    [1560,'Portugal establishes a fort on Mannar Island, close to the pearl fisheries.'],
+    [1593,'Sitawaka collapses after Rajasinha I dies. Portuguese power expands across the southwest.'],
+    [1597,'On Dharmapala’s death, Portugal annexes Kotte and extends its rule inland from Colombo.'],
+    [1619,'Portugal conquers the kingdom of Jaffna. Vanni chiefs retain local authority on the northern mainland.'],
+    [1624,'A Portuguese fort guards the entrance to Trincomalee harbour.'],
+    [1628,'Portugal fortifies Batticaloa, a second foothold on the eastern coast.'],
+    [1638,'Kandy and the Dutch join forces against Portugal. Batticaloa is captured and handed to Kandy.'],
+    [1639,'Dutch forces capture the Portuguese fort at Trincomalee.'],
+    [1640,'The Dutch hold Galle on the south coast. Kandy recovers the eastern harbour at Trincomalee.'],
+    [1644,'The Dutch retake Negombo, giving them a foothold north of Portuguese Colombo.'],
+    [1656,'Colombo falls to the Dutch. Portugal still holds Jaffna and Mannar in the north.'],
+    [1658,'The Dutch take Mannar and Jaffna. The last Portuguese strongholds on the island fall.'],
+    [1665,'The Dutch re-establish eastern forts at Trincomalee and Batticaloa. Kandy still has access to parts of the coast.'],
+    [1667,'The Dutch occupy Kalpitiya, where the narrow channel gives access to Kandy’s trading port at Puttalam.'],
+    [1766,'A treaty cedes Kandy’s remaining coastline to the Dutch. The Kandyan kingdom is now landlocked.'],
+    [1782,'Britain takes Trincomalee in January. France captures the harbour in August.'],
+    [1784,'Trincomalee passes back to the Dutch after the European peace settlement.'],
+    [1789,'After a series of Dutch campaigns, the Vanni comes under a Dutch-appointed administrator.'],
+    [1795,'British forces take Trincomalee, Batticaloa and Jaffna. Colombo remains Dutch.'],
+    [1796,'Colombo surrenders. Britain takes over the former Dutch maritime provinces. Kandy remains independent.'],
+    [1802,'The maritime provinces become the British Crown colony of Ceylon.'],
+    [1815,'The Kandyan Convention transfers sovereignty over Kandy to Britain, extending British rule across the island.'],
+    [1818,'Britain suppresses the Uva–Wellassa uprising and tightens its administration of the Kandyan provinces.'],
+    [1833,'The British bring the island’s provinces under one administration.'],
+    [1931,'Ceylon introduces universal adult suffrage and a State Council while still under British rule.'],
+    [1948,'On 4 February, Ceylon becomes an independent dominion.']
+  ];
+  const names = {local:'Local rulers',portugal:'Portuguese',dutch:'Dutch',britain:'British',france:'French',independent:'Independent Ceylon'};
+  const towns = {
+    Jaffna: [[1500,'local'],[1619,'portugal'],[1658,'dutch'],[1795,'britain']],
+    Mannar: [[1500,'local'],[1560,'portugal'],[1658,'dutch'],[1795,'britain']],
+    Trincomalee: [[1500,'local'],[1624,'portugal'],[1639,'dutch'],[1640,'local'],[1665,'dutch'],[1782,'france'],[1784,'dutch'],[1795,'britain']],
+    Batticaloa: [[1500,'local'],[1628,'portugal'],[1638,'local'],[1665,'dutch'],[1795,'britain']],
+    Kalpitiya: [[1500,'local'],[1667,'dutch'],[1795,'britain']],
+    Negombo: [[1500,'local'],[1597,'portugal'],[1644,'dutch'],[1796,'britain']],
+    Colombo: [[1500,'local'],[1518,'portugal'],[1524,'local'],[1551,'portugal'],[1656,'dutch'],[1796,'britain']],
+    Kandy: [[1500,'local'],[1815,'britain']],
+    Galle: [[1500,'local'],[1593,'portugal'],[1640,'dutch'],[1796,'britain']]
+  };
+  const townDescriptions = {
+    Jaffna:'The northern royal centre and peninsula port. The map tracks the transition from the Jaffna kingdom to Portuguese, Dutch and British control.',
+    Mannar:'An important northwestern island and coastal position. Its control shifted from local and Jaffna-linked authorities to Portuguese, Dutch and British rule.',
+    Trincomalee:'A major natural harbour on the eastern coast. Its history includes Portuguese, Dutch, Kandyan-linked and briefly French control.',
+    Batticaloa:'An eastern coastal settlement whose authority shifted between local and Kandyan-linked rulers and European colonial powers.',
+    Kalpitiya:'A northwestern coastal position that entered the Dutch sphere before British control.',
+    Negombo:'A western coastal settlement and fort whose control shifted from local authority to Portuguese, Dutch and British rule.',
+    Colombo:'The principal western port. Its control shifted from the Kingdom of Kotte to Portuguese, Dutch and British administrations.',
+    Kandy:'The inland royal capital of the Kandyan kingdom. It remained locally ruled after the coastal powers took control, until the British annexation in 1815.',
+    Galle:'A southern port and fortified settlement successively held by Portuguese, Dutch and British powers.'
+  };
+  function renderTownHistory(town) {
+    const panel=el('place-history');
+    if(!town){panel.hidden=true;return;}
+    panel.hidden=false;
+    el('place-title').textContent=town+' · historical profile';
+    el('place-intro').textContent=townDescriptions[town] || 'A settlement shown in the colonial-period map.';
+    const list=el('place-periods'); list.replaceChildren();
+    const rows=towns[town];
+    rows.forEach(([start,who],i)=>{
+      const end=rows[i+1] ? rows[i+1][0]-1 : 1947;
+      const authority=label(town,who,start);
+      const li=document.createElement('li');
+      const strong=document.createElement('strong');
+      strong.textContent=(start===1500?'By 1500':String(start))+'–'+(end>=1947?'1947':String(end))+': ';
+      li.append(strong,document.createTextNode(authority));
+      list.append(li);
+    });
+    if(town!=='Kandy') {
+      const li=document.createElement('li'); const strong=document.createElement('strong');
+      strong.textContent='1948: '; li.append(strong,document.createTextNode('Independent Ceylon')); list.append(li);
+    }
+  }
+  let chosenTown = '', width = 0, height = 0, k = 1, cx = 0, cy = 0;
+  const currentYear = () => Number(slider.value);
+  const lastAt = (rows,year) => rows.filter(([start]) => start <= year).at(-1);
+  const owner = (town,y) => y === 1948 ? 'independent' : lastAt(towns[town],y)[1];
+  const label = (town,who,y) => {
+    if(who !== 'local') return names[who];
+    if(town === 'Kandy' || (['Trincomalee','Batticaloa'].includes(town) && y >= 1638)) return 'Kingdom of Kandy';
+    if(town === 'Jaffna' || (town === 'Mannar' && y < 1560)) return 'Kingdom of Jaffna';
+    if(town === 'Colombo' && y < 1551) return 'Kingdom of Kotte';
+    return 'Local rulers';
+  };
+  const ink = who => 'sl-' + (who === 'independent' ? 'local' : who);
+  const px = ([x,y]) => [cx + k*x,cy + k*y];
+  const lonX = lon => (lon - 80.75)*100;
+  const meridional = lat => Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*18000/Math.PI;
+  const latY = lat => meridional(8)-meridional(lat);
+  const project = (lon,lat) => px([lonX(lon),latY(lat)]);
+  const putText = (parent,x,y,txt,cls,anchor='start') => svgNode('text',{x,y,class:cls,'text-anchor':anchor},parent,txt);
+  function showAreas(year) {
+    const layer = el('zones');
+    layer.replaceChildren();
+    const whole = year >= 1815 ? (year === 1948 ? 'local' : 'britain') : 'local';
+    el('mainland').setAttribute('class',ink(whole));
+    if(year >= 1815) return;
+    const add = (zone,who) => {
+      if(!geo.zones[zone]) return;
+      const area = svgNode('path',{d:geo.zones[zone],class:'sl-area '+ink(who),'data-zone':zone},layer);
+      return area;
+    };
+    if(year >= 1766) {
+      el('mainland').setAttribute('class',ink(year >= 1796 ? 'britain' : 'dutch'));
+      if(year === 1795) {
+        add('northernHandover','britain');
+        add('easternHandover','britain');
+      }
+      add('laterKandy','local');
+    } else {
+      if(year >= 1593 && year < 1656) add(year < 1597 ? 'earlySW' : 'portugueseSW','portugal');
+      if(year >= 1644 && year < 1656) add('dutchSouth','dutch');
+      if(year >= 1656) add('dutchSW','dutch');
+      if(year >= 1560) add('mannar',year >= 1658 ? 'dutch':'portugal');
+      if(year >= 1619) add('jaffna',year >= 1658 ? 'dutch':'portugal');
+      if(year >= 1665) {
+        add('eastTrinco','dutch');
+        add('eastBatti','dutch');
+      }
+    }
+    if(year >= 1619 && year < 1789 && geo.zones.vanni) {
+      svgNode('path',{d:geo.zones.vanni,class:'sl-area sl-local'},layer);
+      const v = svgNode('path',{d:geo.zones.vanni,fill:'url(#sl-vanni-lines)','data-zone':'vanni'},layer);
+      svgNode('title',{},v,'Vanni chiefs under tributary arrangements with Jaffna');
+    }
+  }
+  function drawSetting() {
+    const grid = el('graticule'), labels = el('features');
+    grid.replaceChildren(); labels.replaceChildren();
+    for(let lon=75;lon<=86;lon++){
+      const [x] = project(lon,8);
+      if(x < 9 || x > width-9) continue;
+      svgNode('line',{x1:x,x2:x,y1:0,y2:height,class:'sl-grid'},grid);
+      if(width>410 && x>28 && x<width-38 && lon%2===0) putText(grid,x+4,15,lon+'°E','sl-edge-label text-small');
+    }
+    for(let lat=6;lat<=10;lat++){
+      const [,y] = project(81,lat);
+      if(y < 6 || y > height-8) continue;
+      svgNode('line',{x1:0,x2:width,y1:y,y2:y,class:'sl-grid'},grid);
+      if(width>420 && lat%2===0 && y>27 && y<height-45) putText(grid,6,y-4,lat+'°N','sl-edge-label text-small');
+    }
+    const geoText = (lon,lat,txt,cls) => { const [x,y] = project(lon,lat); putText(labels,x,y,txt,cls,'middle'); };
+    if(width>425) {
+      geoText(78.38,9.76,'SOUTH INDIA','sl-geoname text-small');
+      geoText(78.95,8.42,'Gulf of Mannar','sl-water-name text-small');
+      geoText(82.4,9.04,'Bay of Bengal','sl-water-name text-small');
+    }
+    const distance = 50/(111.195*Math.cos(8*Math.PI/180))*100*k;
+    const sx=14, sy=height-14;
+    svgNode('path',{d:'M'+sx+' '+(sy-4)+'v4h'+distance+'v-4',class:'sl-scale'},labels);
+    putText(labels,sx,sy-8,'50 km','sl-edge-label text-small');
+  }
+  function drawTowns(year) {
+    const layer = el('towns'); layer.replaceChildren();
+    const narrow = width < 480;
+    for(const town of Object.keys(towns)) {
+      if(town==='Kalpitiya' && (year<1667 || year>=1815)) continue;
+      if(town==='Negombo' && (year<1597 || year>=1815) && narrow) continue;
+      const [x,y] = px(geo.places[town]);
+      const who = owner(town,year);
+      const held = label(town,who,year);
+      const selected = chosenTown===town;
+      const site = svgNode('a',{href:'#sl-year','aria-label':town+' in '+year+' — '+held,'aria-current':selected?'true':'false',class:'sl-town-link cursor-interaction','data-town':town},layer);
+      const left = ['Mannar','Negombo','Colombo','Galle','Kalpitiya'].includes(town) || (town==='Batticaloa' && x>width-78);
+      const anchor=left?'end':'start', tx=x+(left?-8:8);
+      const isFort = who!=='local' && who!=='independent' && town!=='Kandy';
+      if(isFort) svgNode('rect',{x:x-3.8,y:y-3.8,width:7.6,height:7.6,class:'sl-marker '+ink(who)},site);
+      else svgNode('circle',{cx:x,cy:y,r:3.3,class:'sl-marker '+ink(who)},site);
+      const showOwner=['Jaffna','Colombo','Kandy'].includes(town) && year<1815;
+      putText(site,tx,y+3,town,'sl-town-label text-small',anchor);
+      if(showOwner) {
+        const small = who==='local' ? (town==='Kandy'?'Kandyan kingdom':held.replace('Kingdom of ','')+(narrow?' rule':' kingdom')) : held;
+        putText(site,tx,y+23,small,'sl-town-owner text-small',anchor);
+      }
+      for(const text of site.querySelectorAll('text')) {
+        const b=text.getBBox();
+        const shift=b.x<4 ? 4-b.x : Math.min(0,width-4-b.x-b.width);
+        if(shift) text.setAttribute('x',Number(text.getAttribute('x'))+shift);
+      }
+      const bound=site.getBBox();
+      const hit=svgNode('rect',{x:bound.x-3,y:bound.y-3,width:bound.width+6,height:bound.height+6,fill:'transparent'},site);
+      site.insertBefore(hit,site.firstChild);
+      site.addEventListener('click',evt => {
+        evt.preventDefault();chosenTown=chosenTown===town?'':town;
+        for(const a of layer.querySelectorAll('a')) a.setAttribute('aria-current',String(a.getAttribute('data-town')===chosenTown));
+        refreshNote();
+      });
+    }
+    if(year>=1619 && year<1789) {
+      const [x,y]=project(80.56,9.02);putText(layer,x,y,'Vanni','sl-state-name text-small','middle');
+    }
+    if(year>=1815) {
+      const [x,y]=project(80.61,8.31);
+      putText(layer,x,y,year===1948?'Independent Ceylon':'British Ceylon','sl-state-name','middle');
+    }
+  }
+  function refreshNote() {
+    const year=currentYear(), [when,summary]=lastAt(events,year);
+    const lead=document.createElement('strong');
+    const tail=document.createTextNode('');
+    if(chosenTown) {
+      lead.textContent=chosenTown+' · ';
+      tail.textContent=label(chosenTown,owner(chosenTown,year),year)+' in '+year+'. The profile below shows the mapped sequence of ruling powers.';
+    } else {
+      lead.textContent=when+' · ';
+      tail.textContent=summary;
+    }
+    el('note').replaceChildren(lead,tail);
+    renderTownHistory(chosenTown);
+  }
+  function update() {
+    const year=currentYear();
+    el('value').textContent=year;
+    el('title').textContent='Political control of Sri Lanka in '+year;
+    el('description').textContent='Approximate control in '+year+'. '+lastAt(events,year)[1]+' Select a place to inspect its ruler.';
+    el('local-name').textContent=year===1948?'Independent Ceylon':'Local rulers';
+    el('tribute-key').hidden=year<1619 || year>=1789;
+    el('fr-key').hidden=!(year>=1782 && year<1784);
+    el('prev').disabled=year<=1500; el('next').disabled=year>=1948;
+    showAreas(year);drawTowns(year);refreshNote();
+  }
+  function sizeMap() {
+    width = Math.round(map.parentElement.clientWidth);
+    if(!width) return;
+    height=Math.round(Math.min(436,Math.max(375,width*.64)));
+    k=Math.min((height-44)/394.4,(width-90)/225);
+    cx=width*.5+(width<365?8:0);cy=(height-24*k)/2;
+    map.setAttribute('viewBox','0 0 '+width+' '+height);
+    map.style.height=height+'px';
+    el('geo').setAttribute('transform','translate('+cx+' '+cy+') scale('+k+')');
+    drawSetting();update();
+  }
+  el('clip-shape').setAttribute('d',geo.land);
+  el('mainland').setAttribute('d',geo.land);
+  el('shore').setAttribute('d',geo.land);
+  el('india').setAttribute('d',geo.india);
+  slider.addEventListener('input',update);
+  function jump(direction) {
+    const year=currentYear();
+    const next=direction>0 ? events.find(([y])=>y>year) : events.filter(([y])=>y<year).at(-1);
+    if(next){slider.value=next[0];update();}
+  }
+  el('prev').addEventListener('click',()=>jump(-1));
+  el('next').addEventListener('click',()=>jump(1));
+  el('place-close').addEventListener('click',()=>{chosenTown='';drawTowns(currentYear());refreshNote();});
+  map.addEventListener('click',e=>{if(!e.target.closest('a') && chosenTown){chosenTown='';drawTowns(currentYear());refreshNote();}});
+  let lastWidth=-1;
+  const observer=new ResizeObserver(() => {
+    const w=map.parentElement.clientWidth;
+    if(w!==lastWidth){lastWidth=w;sizeMap();}
+  });
+  observer.observe(map.parentElement);
+  sizeMap();
+})();
+</script>
+</main>
+</body>
+</html>

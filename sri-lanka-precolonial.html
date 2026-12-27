@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-colonial kingdoms of Sri Lanka</title>
+<style>
+  :root{color-scheme:light;--ink:#1b302e;--muted:#4b605c;--line:#bfc9bf;--paper:#f6f5ee;--panel:#fffef7;--accent:#006957}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+  main{max-width:1110px;margin:auto;padding:clamp(16px,3.4vw,48px)}
+  h1,h2,p,figure{margin:0}
+  .page-nav{margin:0 0 13px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px}
+  .page-nav a{text-underline-offset:3px}
+  h1,h2,.date{font-family:Georgia,'Times New Roman',serif;font-weight:normal}
+  h1{font-size:clamp(31px,4.4vw,64px);line-height:1.04;letter-spacing:-.04em;margin:0 0 18px}
+  .frame{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(285px,1fr);border:1px solid var(--line);background:var(--panel);border-radius:12px;overflow:hidden}
+  figure{display:grid;align-content:center;background:#e6f0ee;position:relative;min-width:0}
+  svg{width:100%;height:auto;display:block;max-height:66vh;min-height:280px}
+  .geo-label{fill:#4d6b6c;font-size:10px;letter-spacing:2px}
+  .point{cursor:pointer}
+  .point text{font-family:system-ui,sans-serif;font-size:12px;font-weight:700;fill:var(--ink);stroke:#fffef4;stroke-width:3.8;stroke-linejoin:round;paint-order:stroke}
+  .point .focus-ring{stroke:#122f2b;stroke-width:2;fill:none;opacity:0}
+  .point:focus .focus-ring,.point:hover .focus-ring,.point[aria-pressed=true] .focus-ring{opacity:1}
+  .point:focus{outline:0}
+  .notes{padding:clamp(18px,3vw,40px);border-left:1px solid var(--line);align-self:center}
+  .date{font-size:clamp(35px,4vw,57px);line-height:1.1;color:var(--accent);margin-bottom:10px}
+  h2{font-size:clamp(23px,2.3vw,34px);line-height:1.12;letter-spacing:-.025em;margin-bottom:12px}
+  #description{font-size:16px}
+  .legend{list-style:none;padding:0;margin:20px 0 10px;display:flex;gap:7px 15px;flex-wrap:wrap}
+  .legend li{display:flex;gap:7px;align-items:center;font-size:13px;font-weight:650}
+  .swatch{display:block;width:13px;height:13px;border-radius:3px;border:1px solid #34494170}
+  .instruction,.method,.ends{font-size:13px;color:var(--muted)}
+  .location{font-size:14px;margin-top:15px;padding:10px 12px;background:#f1f3e9;border-left:3px solid var(--accent)}
+  .timeline{margin-top:14px;border:1px solid var(--line);padding:13px 18px 10px;border-radius:10px;background:var(--panel)}
+  .tools,.ends{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .tools label{font-weight:700}
+  .buttons{display:flex;gap:6px}
+  button{cursor:pointer;font:inherit;font-size:14px;border:1px solid #a5b6aa;border-radius:6px;color:var(--ink);padding:6px 12px;background:var(--panel);min-height:38px}
+  button:disabled{opacity:.45;cursor:default}
+  button:hover:enabled{background:#e5ede5}
+  button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #006957;outline-offset:3px}
+  input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--accent);height:30px;cursor:pointer}
+  details{margin:16px 0 0;font-size:14px;color:var(--muted)}
+  summary{cursor:pointer;color:var(--ink);font-weight:bold}
+  details p{margin:9px 0}
+  details ul{padding-left:21px}
+  a{color:var(--accent)}
+  @media(max-width:690px){
+    main{padding:16px 12px 24px}
+    .frame{grid-template-columns:1fr}
+    svg{max-height:48vh;min-height:260px}
+    .notes{padding:15px 17px;border-left:0;border-top:1px solid var(--line)}
+    .date{font-size:31px;display:inline-block;margin:0 0 6px}
+    h2{font-size:24px;margin-bottom:7px}
+    .legend{margin-top:12px}
+    .timeline{padding:10px 12px}
+    button{padding:5px 9px}
+  }
+</style>
+</head>
+<body>
+<main>
+<nav class="page-nav" aria-label="Atlas navigation"><span>Sri Lanka historical atlas</span><a href="sri-lanka-colonial.html">Colonial map →</a></nav>
+<h1>Pre-colonial kingdoms of Sri Lanka</h1>
+<div class="frame">
+  <figure aria-label="Political centres and regional heartlands">
+    <svg id="map" viewBox="-215 -233 430 480" role="group" aria-labelledby="map-title map-desc">
+      <title id="map-title">Sri Lanka before European colonisation</title>
+      <desc id="map-desc">Colour washes locate centres of power. Select a labelled place to read its history.</desc>
+      <defs>
+        <path id="land" d="M-3.6,205.7L-9.4,205.7L-15.9,209.2L-21,207.1L-28.5,207.4L-30.6,204.4L-36.5,205.1L-54.6,198.9L-65.3,188.2L-71.8,174.8L-76.8,157.2L-78.6,154L-77.2,153.3L-78,147.7L-88.7,120.3L-90.1,104.4L-88.8,99.7L-93.6,82.6L-93,80.1L-90.2,88.5L-88.8,84L-92.4,79.7L-92.2,73L-97.1,40.1L-95.7,40.1L-94.8,34.4L-105.3,-9.9L-105.3,-22.1L-102.1,-25.3L-97.1,-35.4L-100.6,-28.4L-97.1,-26.3L-100.4,-20.8L-102.2,-11.2L-99.8,-5.6L-101.8,-1.3L-98.6,1L-94,1.3L-91.6,-0.3L-95.7,-7.4L-92.3,-13.8L-94.3,-24.2L-92.3,-28.1L-87.6,-54.4L-83.7,-57.8L-80.8,-64.9L-79.9,-74.8L-82.4,-81.1L-83.4,-94.9L-70.2,-103.7L-64,-122.3L-63.2,-131.5L-68.4,-134.8L-69.7,-140.8L-60.9,-144.7L-55.3,-149L-58.9,-153.9L-69.7,-161.5L-51.7,-155.2L-47.8,-152.2L-48.4,-148.4L-46.3,-147L-32.3,-151.8L-13.5,-146.3L-29.4,-154.7L-32.1,-153.6L-38.1,-154.8L-49.4,-163.5L-57.6,-166.9L-55,-161.8L-56.4,-160.3L-65.6,-166.5L-61.4,-162.3L-66.3,-163.7L-80.3,-171.3L-84,-179L-76.2,-184.5L-62.8,-184.1L-62,-179.9L-52.8,-177.5L-41.1,-164.9L-30.8,-159.6L-43,-169.3L-50.2,-177.6L-59.6,-181L-61.3,-183.6L-52.3,-185.2L-48.9,-183.8L-47.1,-179.2L-34,-163.6L-0.6,-137.6L4.9,-131L-0.6,-132.6L-0.8,-131.3L6.4,-125.3L5.4,-128.7L7.4,-128.5L13.2,-115.8L9,-116.9L8.4,-115.5L12.3,-113.9L12.5,-111.6L14.6,-113L16.6,-107.4L20.8,-102.9L19.4,-101.2L18.1,-103.2L12.5,-105.3L18.5,-97.6L16.5,-95.4L19.8,-94.3L22.9,-99.1L29.7,-89.2L34.3,-86.1L36.4,-80.9L40,-78.5L42.7,-70.6L43.2,-72L44.8,-71.4L48.2,-65.8L45.4,-61.6L47.5,-62.4L50,-55.2L47.5,-54.8L48,-56.4L46.2,-57.9L46.1,-51.2L40.9,-54.1L38.4,-50.6L42,-52.6L46.3,-47.7L53.1,-47.2L54.7,-48.2L53.6,-50.5L57.3,-52L59.6,-51.3L63.8,-39.5L63.9,-36.8L60.2,-40.9L60.7,-36.6L64.9,-34.2L69.8,-12.9L68,-10.4L65.4,-19.4L64.6,-13.8L68.6,-9.4L71.4,-11.7L77,0.1L78.4,-1.4L79,1.4L81.1,0.1L81.1,4.2L84.5,8.4L82.6,11.2L83.8,14.6L85.8,17L88.6,16.6L96.1,27.2L96.3,29.1L94.1,29.8L87.6,24.2L84.5,27.7L90.9,28L96.2,35.2L96.2,38.1L96.4,35.9L100.5,38.9L102.3,43.6L102.3,48L100.8,50L103,53.3L102,54.4L104.3,53.9L105.8,59.5L107,52.8L108.5,53.9L113.1,67.9L112.6,91.6L114,98.8L108.2,124.5L103,134.7L102.6,140.1L90,158.2L79.8,164.2L61.2,178.9L45.4,185.1L43.8,183.2L42.6,186.4L36.3,189.4L15.3,194.4L11.2,197.5L5.9,198ZM-105.2,-110.2L-103.6,-111.6L-90.8,-108.9L-83.3,-103.2L-89.6,-105.3L-84,-98.4L-86.4,-98.7L-95,-106.1L-103.6,-108.8ZM-90.9,-172L-88.9,-177.7L-85.6,-177.8L-85.5,-170.8L-82.4,-169.9L-81.6,-167.5L-77.2,-164.3L-82.3,-164.9L-85.4,-163.6ZM97.5,26.2L105.6,40.5L107.3,49.4L105.8,52.6L103.7,50.8L103.7,41.1L98.9,34.3ZM-103.5,-150.3L-108.4,-150.9L-109.1,-157.3L-107.4,-155.3L-103.1,-154.2L-101.9,-151.8Z"/>
+        <clipPath id="clip"><use href="#land"/></clipPath>
+        <pattern id="grid" width="51" height="51" patternUnits="userSpaceOnUse"><path d="M51 0H0V51" fill="none" stroke="#bed5d0" stroke-width=".7"/></pattern>
+      </defs>
+      <rect x="-215" y="-233" width="430" height="480" fill="url(#grid)"/>
+      <path d="M-48.7,-491.8L-52.1,-475.4L-59.4,-454.9L-65.4,-443.3L-74.5,-432.4L-80.6,-428.6L-74.5,-431L-88,-410L-93.9,-389.2L-99.8,-363L-96.4,-347.6L-95.7,-350.5L-94.1,-350.2L-92.8,-344.1L-100,-342.3L-107.4,-334.4L-99.8,-339L-99.1,-340.7L-91.7,-339.1L-89.5,-320.5L-90.3,-284.9L-88.6,-241L-89.9,-231.2L-95.5,-229.8L-99.3,-233.9L-111.7,-235.9L-113.6,-234L-99.1,-231.2L-97.8,-229.1L-119.3,-232.9L-119.8,-234.3L-114.6,-235.9L-116.3,-237.5L-122.1,-236.8L-121.8,-235.3L-129,-233.8L-135.2,-235.5L-144.5,-229.7L-151.4,-219.5L-149.6,-208L-147.1,-206.2L-155,-199.5L-160.8,-191.4L-165.6,-182.4L-176.9,-168.7L-181.9,-158.1L-183.5,-147L-179,-140.1L-171,-133L-163.4,-130.6L-149.8,-130.4L-143,-133.8L-140.9,-133.1L-141.6,-129.3L-139.6,-125.5L-129.6,-117.2L-132.6,-117.2L-145.7,-126.4L-158.5,-128.9L-166.3,-126.8L-176.1,-129.3L-182.1,-126.8L-190.6,-125.8L-202.2,-120L-207.4,-119.7L-211.5,-115.8L-226.4,-113.8L-233.8,-111.2L-251,-97.7L-256.7,-88.7L-258.8,-76.1L-254,-79.7L-253.5,-77.3L-258.1,-74.2L-260.7,-66.5L-263.5,-66.5L-260.8,-59.9L-262.2,-49.3L-267,-43.6L-269.4,-36.8L-275,-34.9L-294.4,-23.1L-298.2,-18.4L-315.5,-14L-318.9,-11.6L-318.5,-8.4L-323.9,-7.7L-343.4,-12.9L-378.7,-40.9L-410.5,-82.8L-420.6,-92.3L-419.1,-93.5L-417.7,-91.4L-412.9,-93.5L-416.8,-93L-417.6,-95.3L-414.7,-98.4L-409.2,-97.7L-411.6,-99.8L-408.2,-101.8L-410.6,-101.9L-412.9,-99.8L-416.7,-101.2L-419.1,-96.3L-418.5,-100.5L-421.1,-98.4L-421.2,-94.9L-422.2,-95.7L-429,-112.8L-428.8,-115.1L-427.3,-113L-426.7,-118.5L-428.8,-116.4L-432.2,-125.9L-433.5,-126.1L-430.7,-115.8L-438.7,-134L-443.8,-151.1L-447.3,-183.1L-451.4,-197.7L-449.9,-198.7L-445.9,-193.3L-449.3,-193.3L-447.3,-189.4L-446.6,-191.4L-446.9,-186.6L-445,-187.1L-444.1,-190.3L-441.1,-172L-440.4,-183.8L-443,-188.5L-441.7,-189.4L-439.1,-183.8L-438.2,-173.7L-435.6,-169.9L-439.3,-153.9L-429.1,-151.5L-424.7,-155.3L-434.3,-158.8L-433,-161.3L-433.5,-170.3L-435.6,-172.7L-437,-180.7L-435.6,-186.6L-439.1,-193.9L-443.8,-199.2L-445.6,-197.5L-447.2,-200.3L-447.6,-206.2L-453.5,-216.5L-454.2,-214.4L-450.7,-201.2L-456.8,-213.3L-457.2,-219.9L-452.6,-222.5L-451,-226.8L-452.7,-226.3L-455.5,-229.8L-454.8,-222.8L-457.9,-222.2L-459.7,-224.9L-469.8,-254.7L-474.2,-260.1L-482.8,-280.4L-480.8,-283.4L-483.9,-284.8L-485.5,-288.9L-491.7,-314.2L-501.9,-338L-500.8,-340.8L-503.9,-343.1L-508.5,-351.4L-514.1,-353.7L-524.4,-378.4L-537,-392.5L-539.4,-391.7L-544.2,-399.3L-535,-398.1L-536.7,-400.7L-535.7,-403.7L-540.1,-400.9L-544.8,-402.8L-546.9,-407.4L-542,-407.6L-544.6,-410.7L-548.6,-407.6L-547.3,-402.9L-552.8,-408.5L-554.1,-407.1L-556.4,-410.6L-561.9,-427.5L-561,-431.7L-564.5,-428.9L-566.7,-437.6L-575.8,-453.5L-592.5,-492.1L-589.1,-490.7L-580.9,-496.3L-593.2,-494.5L-596.7,-508.7L-321.9,-510.2L-47.1,-508.7Z" fill="#dadfd2" stroke="#a6b3a4"/>
+      <text class="geo-label" x="-210" y="-170">INDIA</text>
+      <text class="geo-label" x="110" y="175">INDIAN</text><text class="geo-label" x="110" y="190">OCEAN</text>
+      <use href="#land" fill="#e5e4d5"/>
+      <g id="zones" clip-path="url(#clip)"></g>
+      <use href="#land" fill="none" stroke="#546d63" stroke-width="1"/>
+      <g id="markers"></g>
+      <g transform="translate(174 -196)" aria-hidden="true" fill="#4d6b6c">
+        <text text-anchor="middle" y="-7" font-size="10">N</text><path d="M0 -2L-4 12L0 9L4 12Z"/>
+      </g>
+    </svg>
+  </figure>
+  <section class="notes" aria-label="Selected snapshot">
+    <div aria-live="polite" aria-atomic="true">
+      <p class="date" id="year"></p><h2 id="title"></h2><p id="description"></p>
+    </div>
+    <ul class="legend" id="legend" aria-label="Powers shown"></ul>
+    <p class="method">Colour washes show approximate political heartlands, not surveyed borders. Their edges are schematic; pale land shows areas left unspecified.</p>
+    <p class="location" id="place" aria-live="polite">Select a labelled place on the map to learn more.</p>
+  </section>
+</div>
+<div class="timeline">
+  <div class="tools">
+    <label for="timeline">Historical snapshot</label>
+    <span class="buttons"><button type="button" id="previous" aria-label="Previous snapshot">← Previous</button><button type="button" id="next" aria-label="Next snapshot">Next →</button></span>
+  </div>
+  <input type="range" id="timeline" min="0" max="9" step="1" value="0" aria-describedby="intervals">
+  <div class="ends" aria-hidden="true"><span>c. 250 BCE</span><span>1500 CE</span></div>
+</div>
+<details>
+  <summary>Map notes and sources</summary>
+  <p id="intervals">Each slider step selects one dated snapshot. The time between steps varies. Dates within reigns illustrate political conditions at that time.</p>
+  <p>The dots locate political seats or regional centres. Each colour wash surrounds a documented heartland. Its fading edge is a cartographic choice. Rulers also held land and received tribute beyond the shaded areas. The modern coastline is from <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/">Natural Earth</a>.</p>
+  <ul>
+    <li>Ancient capitals and archaeology — UNESCO World Heritage Centre, <a href="https://whc.unesco.org/en/list/200/">Anuradhapura</a>, <a href="https://whc.unesco.org/en/list/202/">Sigiriya</a> and <a href="https://whc.unesco.org/en/list/201/">Polonnaruwa</a>.</li>
+    <li>Chola administration and later rulers — Anura Manatunga, <a href="https://www.cambridge.org/core/books/abs/nagapattinam-to-suvarnadwipa/sri-lanka-and-southeast-asia-during-the-period-of-the-polonnaruva-kingdom/38EFF72F024EAE6BA6D7F23C3DAC0180">Sri Lanka and Southeast Asia during the Period of the Polonnaruva Kingdom</a>.</li>
+    <li>Regional kingdoms — Library of Congress, <a href="https://tile.loc.gov/storage-services/master/frd/frdcstdy/sr/srilankacountrys00ross/srilankacountrys00ross.pdf#page=55">Sri Lanka: A Country Study</a>, historical setting. <a href="https://fieldsupport.dliflc.edu/products/cip/srilanka/srilanka.pdf#page=15">DLIFLC historical overview</a> covers Dambadeniya and Māgha.</li>
+    <li>Gampola, Jaffna and Kotte — John Clifford Holt (ed.), <a href="https://api.pageplace.de/preview/DT0400.9780822394051_A35832275/preview-9780822394051_A35832275.pdf#page=29">The Sri Lanka Reader</a>. For the kingdoms around 1500 see <a href="https://tile.loc.gov/storage-services/master/frd/frdcstdy/sr/srilankacountrys00ross/srilankacountrys00ross.pdf#page=60">A Country Study</a>.</li>
+  </ul>
+</details>
+</main>
+<script>
+'use strict';
+// Geographic coordinates in degrees, ordered longitude then latitude.
+const places = {
+  Anuradhapura: [80.383, 8.34], Sigiriya: [80.76, 7.956],
+  Polonnaruwa: [81.002, 7.947], Dambadeniya: [80.154, 7.368],
+  Gampola: [80.577, 7.162], Nallur: [80.03, 9.675],
+  Kotte: [79.898, 6.893], Kandy: [80.638, 7.294]
+};
+const powers = {
+  anura: ['Anuradhapura kingdom', '#478d73'],
+  kassapa: ['Kassapa’s court', '#9967a2'],
+  chola: ['Chola administration', '#cf7952'],
+  rohana: ['Rohana', '#73975b'],
+  polo: ['Polonnaruwa kingdom', '#3f93a0'],
+  magha: ['Māgha’s court', '#b78446'],
+  damba: ['Dambadeniya kingdom', '#54866a'],
+  gampola: ['Gampola kingdom', '#ab8a44'],
+  jaffna: ['Jaffna kingdom', '#a66479'],
+  kotte: ['Kotte kingdom', '#418271'],
+  kandy: ['Kandyan kingdom', '#bf8944']
+};
+// A wash defines a schematic ellipse [power, centre longitude, latitude, x/y radii].
+// Radii are in projected map units. They locate regional cores without implying borders.
+const snapshots = [
+  {
+    date:'c. 250 BCE', title:'The court at Anuradhapura',
+    text:'Anuradhapura was a royal and Buddhist centre in the northern dry zone. The city anchored a network of monasteries and settlements across the surrounding plain.',
+    washes:[['anura',80.45,8.32,71,65]],
+    sites:[['Anuradhapura','anura','The sacred city and royal seat stood on the north-central plain.']]
+  },
+  {
+    date:'485 CE', title:'Kassapa’s rock capital',
+    text:'During Kassapa I’s reign, the royal court occupied Sigiriya. Its palace and gardens shifted the political centre southeast of Anuradhapura.',
+    washes:[['kassapa',80.72,7.98,63,55]],
+    sites:[['Sigiriya','kassapa','Kassapa’s fortified residence occupied the summit and foot of a granite outcrop.']]
+  },
+  {
+    date:'900 CE', title:'Back at Anuradhapura',
+    text:'By the tenth century, Anuradhapura was again the capital. Polonnaruwa farther southeast had also developed into a royal residence and regional centre.',
+    washes:[['anura',80.54,8.34,84,70]],
+    sites:[['Anuradhapura','anura','The court governed from the long-established capital.'],['Polonnaruwa','anura','Before becoming the Chola seat, this town served as a regional centre of the Anuradhapura kingdom.']]
+  },
+  {
+    date:'1025 CE', title:'Chola rule in the north',
+    text:'After the invasion of 993, the Cholas annexed Rajarata and administered it from Polonnaruwa. Rohana in the south provided a base for resistance to Chola rule.',
+    washes:[['chola',80.64,8.65,111,111],['rohana',81.24,6.50,69,57]],
+    sites:[['Polonnaruwa','chola','Chola governors used Polonnaruwa as their administrative seat.']]
+  },
+  {
+    date:'1100 CE', title:'Vijayabahu’s Polonnaruwa',
+    text:'Vijayabahu I ended Chola rule around 1070. Polonnaruwa remained the capital, now the seat of a king who had fought his way north from Rohana.',
+    washes:[['polo',80.93,8.08,92,79]],
+    sites:[['Polonnaruwa','polo','Vijayabahu ruled from the city previously used by Chola governors.']]
+  },
+  {
+    date:'1175 CE', title:'A kingdom spans the island',
+    text:'Parakramabahu I brought the island under his rule. Reservoirs, canals and religious buildings reshaped the landscape around his capital at Polonnaruwa.',
+    washes:[['polo',80.78,7.98,180,300]],
+    sites:[['Polonnaruwa','polo','Parakramabahu’s palace and monumental gardens formed part of a much larger irrigated landscape.']]
+  },
+  {
+    date:'1230 CE', title:'Two rival seats of power',
+    text:'Māgha held Polonnaruwa after taking it in 1215. Farther southwest, Vijayabahu III established a competing court at Dambadeniya.',
+    washes:[['magha',80.94,8.21,76,67],['damba',80.13,7.31,59,57]],
+    sites:[['Polonnaruwa','magha','Māgha governed from the former capital of the Polonnaruwa kingdom.'],['Dambadeniya','damba','Vijayabahu III established a royal seat in the southwestern lowlands.']]
+  },
+  {
+    date:'1360 CE', title:'Gampola and Jaffna',
+    text:'A southern court ruled from Gampola in the hills. In the north, the Aryacakravarti dynasty held the Jaffna kingdom, with its seat at Nallur.',
+    washes:[['gampola',80.56,7.19,67,71],['jaffna',80.18,9.61,55,56]],
+    sites:[['Gampola','gampola','The Gampola court occupied the central hills near present-day Kandy.'],['Nallur','jaffna','Nallur was the royal seat on the Jaffna Peninsula.']]
+  },
+  {
+    date:'1455 CE', title:'Kotte extends its rule north',
+    text:'Under Parakramabahu VI, Kotte brought the Jaffna kingdom under its authority for a time. The southwestern court and northern seat now share a colour.',
+    washes:[['kotte',80.28,7.06,105,103],['kotte',80.18,9.61,55,56]],
+    sites:[['Kotte','kotte','The ruler who extended authority over Jaffna held court near today’s Colombo.'],['Nallur','kotte','The northern royal seat came under Kotte’s authority during the reign of Parakramabahu VI.']]
+  },
+  {
+    date:'1500 CE', title:'Three kingdoms before Portuguese contact',
+    text:'Kotte held the southwestern lowlands, Kandy governed from the central highlands, and Jaffna ruled in the north. These were the principal courts on the eve of Portuguese contact.',
+    washes:[['kotte',80.01,6.81,56,79],['kandy',80.75,7.29,59,59],['jaffna',80.18,9.61,55,56]],
+    sites:[['Kotte','kotte','The southwestern capital lay just inland from Colombo.'],['Kandy','kandy','The inland royal seat commanded a highland kingdom.'],['Nallur','jaffna','Jaffna had recovered its independence. The royal seat was at Nallur.']]
+  }
+];
+const el = id => document.getElementById(id);
+const svgNS = 'http://www.w3.org/2000/svg';
+function svgElement(tag, attributes) {
+  const node = document.createElementNS(svgNS, tag);
+  for (const [key, val] of Object.entries(attributes)) node.setAttribute(key, val);
+  return node;
+}
+function project(lon, lat) {
+  const m = degree => Math.log(Math.tan(Math.PI/4 + degree*Math.PI/360))*18000/Math.PI;
+  return [(lon-80.75)*100, m(8)-m(lat)];
+}
+const defs = document.querySelector('svg defs');
+for (const [key, [,color]] of Object.entries(powers)) {
+  const gradient = svgElement('radialGradient', {id:'wash-'+key});
+  for (const [offset,opacity] of [['0%',.97],['55%',.82],['100%',0]]) {
+    gradient.append(svgElement('stop', {offset,'stop-color':color,'stop-opacity':opacity}));
+  }
+  defs.append(gradient);
+}
+const slider=el('timeline');
+slider.max=String(snapshots.length-1);
+function selectPlace(button, name, info) {
+  for (const item of el('markers').children) item.setAttribute('aria-pressed',String(item===button));
+  const strong=document.createElement('b');
+  strong.textContent=name+'. ';
+  el('place').replaceChildren(strong, document.createTextNode(info));
+}
+function render() {
+  const index=Number(slider.value);
+  const state=snapshots[index];
+  el('year').textContent=state.date;
+  el('title').textContent=state.title;
+  el('description').textContent=state.text;
+  slider.setAttribute('aria-valuetext',state.date+' — '+state.title);
+  el('map-title').textContent='Sri Lanka in '+state.date;
+  el('zones').replaceChildren();
+  el('markers').replaceChildren();
+  el('legend').replaceChildren();
+  el('place').textContent='Select a labelled place on the map to learn more.';
+  for (const [key,lon,lat,rx,ry] of state.washes) {
+    const [cx,cy]=project(lon,lat);
+    el('zones').append(svgElement('ellipse',{cx,cy,rx,ry,fill:'url(#wash-'+key+')'}));
+  }
+  for (const key of new Set(state.washes.map(wash=>wash[0]))) {
+    const [label,color]=powers[key];
+    const item=document.createElement('li');
+    const swatch=document.createElement('i');
+    swatch.className='swatch';
+    swatch.style.background=color;
+    item.append(swatch,label);
+    el('legend').append(item);
+  }
+  for (const [name,key,info] of state.sites) {
+    const [x,y]=project(...places[name]);
+    const [power,color]=powers[key];
+    const left=['Kotte','Dambadeniya','Anuradhapura'].includes(name);
+    const group=svgElement('g',{transform:'translate('+x+' '+y+')',class:'point',role:'button',tabindex:0,'aria-pressed':'false','aria-label':name+', '+power,'data-place':name});
+    const label=svgElement('text',{x:left?-10:10,y:4,'text-anchor':left?'end':'start'});
+    label.textContent=name;
+    group.append(svgElement('circle',{r:16,fill:'transparent'}),svgElement('circle',{class:'focus-ring',r:8.5}),svgElement('circle',{r:5.6,fill:color,stroke:'#fffdf2','stroke-width':2}),label);
+    group.addEventListener('click',()=>selectPlace(group,name,info));
+    group.addEventListener('keydown',event=>{
+      if(event.key==='Enter'||event.key===' '){
+        event.preventDefault();
+        selectPlace(group,name,info);
+      }
+    });
+    el('markers').append(group);
+  }
+  el('previous').disabled=index===0;
+  el('next').disabled=index===snapshots.length-1;
+}
+function step(delta) {
+  slider.value=String(Number(slider.value)+delta);
+  render();
+}
+el('previous').addEventListener('click',()=>step(-1));
+el('next').addEventListener('click',()=>step(1));
+slider.addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
